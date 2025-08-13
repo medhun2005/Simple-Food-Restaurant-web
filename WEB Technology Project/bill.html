@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="billApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill - Foody Restaurant</title>
+    <link rel="stylesheet" href="css-project.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="bill_2.js"></script>
+    <style>
+        .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: rgba(0, 0, 0, 0.5); 
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .form-section {
+            width: 60%;
+        }
+
+        .image-section {
+            width: 35%;
+            text-align: center;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background: url('f5.jpg') no-repeat center center fixed; background-size: cover; color: white;">
+    <header>
+        <h1>Foody Restaurant</h1>
+        <nav>
+            <ul>
+                <li><a href="home-page.html">Home</a></li>
+                <li><a href="mainpage.html">Menu</a></li>
+                <li><a href="avalability-page.html">Availability</a></li>
+                <li><a href="conatact1-page.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main ng-controller="BillController">
+        <div class="content">
+            <div class="form-section">
+                <h2>Generate Your Bill</h2>
+                <form ng-submit="generateBill()">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" ng-model="user.name" required><br><br>
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" ng-model="user.phone" required><br><br>
+
+                    <label for="amount">Item Price (₹):</label>
+                    <input type="number" id="amount" ng-model="user.price" ng-init="user.price = getPriceFromUrl()" readonly><br><br>
+
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" ng-model="user.quantity" required><br><br>
+
+                    <label for="discount">Discount (%):</label>
+                    <input type="number" id="discount" ng-model="user.discount" ng-init="user.discount = 10" readonly><br><br>
+
+                    <button type="submit">Generate Bill</button>
+                </form>
+                <div ng-if="billMessage">
+                    <h3>{{ billMessage }}</h3>
+                    <h4>Total Amount: ₹{{ totalAmount }}</h4>
+                </div>
+            </div>
+            <div class="image-section" ng-if="billMessage">
+                <img src="QR.jpg" alt="Thank you for your purchase">
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2024 Foody Restaurant. All rights reserved.</p>
+    </footer>
+</body>
+</html>
